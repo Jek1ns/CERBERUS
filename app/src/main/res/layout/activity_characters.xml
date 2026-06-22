@@ -1,0 +1,621 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:fitsSystemWindows="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Scrollable content with 2 columns -->
+    <ScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- Title for the gallery -->
+            <TextView
+                android:id="@+id/galleryTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Персонажи"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:padding="16dp"
+                android:background="@android:color/holo_purple"
+                android:textColor="#FFFFFF"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Welcome Text -->
+            <TextView
+                android:id="@+id/tvWelcome"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="24dp"
+                android:gravity="center"
+                android:text="Здесь представлены все персонажи из мира Arknights: Endfield.\n\nНажмите на карточку, чтобы узнать подробную информацию о персонаже."
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintTop_toBottomOf="@id/galleryTitle" />
+
+            <!-- Grid container for 2 columns -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/gridContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="8dp"
+                app:layout_constraintTop_toBottomOf="@id/tvWelcome">
+
+                <!-- Column 1 -->
+                <LinearLayout
+                    android:id="@+id/column1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="4dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/column2"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.5">
+
+                    <!-- Character 1 -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        app:cardCornerRadius="8dp"
+                        app:cardElevation="4dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:id="@+id/charImage1"
+                                android:layout_width="match_parent"
+                                android:layout_height="200dp"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/ic_image_placeholder"
+                                android:background="#E0E0E0" />
+
+                            <TextView
+                                android:id="@+id/charName1"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Персонаж 1"
+                                android:textAlignment="center"
+                                android:padding="12dp"
+                                android:paddingBottom="4dp"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/charClass1"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Класс: Воин"
+                                android:textAlignment="center"
+                                android:padding="4dp"
+                                android:textSize="14sp"
+                                android:textColor="#666666" />
+
+                            <TextView
+                                android:id="@+id/charDescription1"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Опытный воин, владеющий всеми видами оружия. Ветеран множества сражений."
+                                android:textAlignment="center"
+                                android:padding="12dp"
+                                android:paddingTop="4dp"
+                                android:paddingBottom="12dp"
+                                android:textSize="14sp"
+                                android:textColor="#444444"
+                                android:maxLines="3"
+                                android:ellipsize="end" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Character 2 -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        app:cardCornerRadius="8dp"
+                        app:cardElevation="4dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:id="@+id/charImage2"
+                                android:layout_width="match_parent"
+                                android:layout_height="200dp"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/ic_image_placeholder"
+                                android:background="#E0E0E0" />
+
+                            <TextView
+                                android:id="@+id/charName2"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Персонаж 2"
+                                android:textAlignment="center"
+                                android:padding="12dp"
+                                android:paddingBottom="4dp"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/charClass2"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Класс: Маг"
+                                android:textAlignment="center"
+                                android:padding="4dp"
+                                android:textSize="14sp"
+                                android:textColor="#666666" />
+
+                            <TextView
+                                android:id="@+id/charDescription2"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Могущественный маг, управляющий стихиями. Изучает древние артефакты."
+                                android:textAlignment="center"
+                                android:padding="12dp"
+                                android:paddingTop="4dp"
+                                android:paddingBottom="12dp"
+                                android:textSize="14sp"
+                                android:textColor="#444444"
+                                android:maxLines="3"
+                                android:ellipsize="end" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Character 3 -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        app:cardCornerRadius="8dp"
+                        app:cardElevation="4dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:id="@+id/charImage3"
+                                android:layout_width="match_parent"
+                                android:layout_height="200dp"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/ic_image_placeholder"
+                                android:background="#E0E0E0" />
+
+                            <TextView
+                                android:id="@+id/charName3"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Персонаж 3"
+                                android:textAlignment="center"
+                                android:padding="12dp"
+                                android:paddingBottom="4dp"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/charClass3"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Класс: Лучник"
+                                android:textAlignment="center"
+                                android:padding="4dp"
+                                android:textSize="14sp"
+                                android:textColor="#666666" />
+
+                            <TextView
+                                android:id="@+id/charDescription3"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Меткий стрелок, способный поразить цель с расстояния в километр."
+                                android:textAlignment="center"
+                                android:padding="12dp"
+                                android:paddingTop="4dp"
+                                android:paddingBottom="12dp"
+                                android:textSize="14sp"
+                                android:textColor="#444444"
+                                android:maxLines="3"
+                                android:ellipsize="end" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Character 4 -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        app:cardCornerRadius="8dp"
+                        app:cardElevation="4dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:id="@+id/charImage4"
+                                android:layout_width="match_parent"
+                                android:layout_height="200dp"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/ic_image_placeholder"
+                                android:background="#E0E0E0" />
+
+                            <TextView
+                                android:id="@+id/charName4"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Персонаж 4"
+                                android:textAlignment="center"
+                                android:padding="12dp"
+                                android:paddingBottom="4dp"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/charClass4"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Класс: Лекарь"
+                                android:textAlignment="center"
+                                android:padding="4dp"
+                                android:textSize="14sp"
+                                android:textColor="#666666" />
+
+                            <TextView
+                                android:id="@+id/charDescription4"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Искусный лекарь, владеющий древними техниками исцеления."
+                                android:textAlignment="center"
+                                android:padding="12dp"
+                                android:paddingTop="4dp"
+                                android:paddingBottom="12dp"
+                                android:textSize="14sp"
+                                android:textColor="#444444"
+                                android:maxLines="3"
+                                android:ellipsize="end" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+                </LinearLayout>
+
+                <!-- Column 2 -->
+                <LinearLayout
+                    android:id="@+id/column2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="4dp"
+                    app:layout_constraintStart_toEndOf="@id/column1"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.5">
+
+                    <!-- Character 5 -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        app:cardCornerRadius="8dp"
+                        app:cardElevation="4dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:id="@+id/charImage5"
+                                android:layout_width="match_parent"
+                                android:layout_height="200dp"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/ic_image_placeholder"
+                                android:background="#E0E0E0" />
+
+                            <TextView
+                                android:id="@+id/charName5"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Персонаж 5"
+                                android:textAlignment="center"
+                                android:padding="12dp"
+                                android:paddingBottom="4dp"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/charClass5"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Класс: Танк"
+                                android:textAlignment="center"
+                                android:padding="4dp"
+                                android:textSize="14sp"
+                                android:textColor="#666666" />
+
+                            <TextView
+                                android:id="@+id/charDescription5"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Несокрушимый защитник, способный выдержать удар любой силы."
+                                android:textAlignment="center"
+                                android:padding="12dp"
+                                android:paddingTop="4dp"
+                                android:paddingBottom="12dp"
+                                android:textSize="14sp"
+                                android:textColor="#444444"
+                                android:maxLines="3"
+                                android:ellipsize="end" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Character 6 -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        app:cardCornerRadius="8dp"
+                        app:cardElevation="4dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:id="@+id/charImage6"
+                                android:layout_width="match_parent"
+                                android:layout_height="200dp"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/ic_image_placeholder"
+                                android:background="#E0E0E0" />
+
+                            <TextView
+                                android:id="@+id/charName6"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Персонаж 6"
+                                android:textAlignment="center"
+                                android:padding="12dp"
+                                android:paddingBottom="4dp"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/charClass6"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Класс: Убийца"
+                                android:textAlignment="center"
+                                android:padding="4dp"
+                                android:textSize="14sp"
+                                android:textColor="#666666" />
+
+                            <TextView
+                                android:id="@+id/charDescription6"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Беспощадный убийца, исчезающий в тени. Его никто не видит до последнего момента."
+                                android:textAlignment="center"
+                                android:padding="12dp"
+                                android:paddingTop="4dp"
+                                android:paddingBottom="12dp"
+                                android:textSize="14sp"
+                                android:textColor="#444444"
+                                android:maxLines="3"
+                                android:ellipsize="end" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Character 7 -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        app:cardCornerRadius="8dp"
+                        app:cardElevation="4dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:id="@+id/charImage7"
+                                android:layout_width="match_parent"
+                                android:layout_height="200dp"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/ic_image_placeholder"
+                                android:background="#E0E0E0" />
+
+                            <TextView
+                                android:id="@+id/charName7"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Персонаж 7"
+                                android:textAlignment="center"
+                                android:padding="12dp"
+                                android:paddingBottom="4dp"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/charClass7"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Класс: Поддержка"
+                                android:textAlignment="center"
+                                android:padding="4dp"
+                                android:textSize="14sp"
+                                android:textColor="#666666" />
+
+                            <TextView
+                                android:id="@+id/charDescription7"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Талантливый стратег, усиливающий способности союзников."
+                                android:textAlignment="center"
+                                android:padding="12dp"
+                                android:paddingTop="4dp"
+                                android:paddingBottom="12dp"
+                                android:textSize="14sp"
+                                android:textColor="#444444"
+                                android:maxLines="3"
+                                android:ellipsize="end" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Character 8 -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        app:cardCornerRadius="8dp"
+                        app:cardElevation="4dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:id="@+id/charImage8"
+                                android:layout_width="match_parent"
+                                android:layout_height="200dp"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/ic_image_placeholder"
+                                android:background="#E0E0E0" />
+
+                            <TextView
+                                android:id="@+id/charName8"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Персонаж 8"
+                                android:textAlignment="center"
+                                android:padding="12dp"
+                                android:paddingBottom="4dp"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/charClass8"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Класс: Инженер"
+                                android:textAlignment="center"
+                                android:padding="4dp"
+                                android:textSize="14sp"
+                                android:textColor="#666666" />
+
+                            <TextView
+                                android:id="@+id/charDescription8"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Гениальный инженер, создающий невероятные механизмы и устройства."
+                                android:textAlignment="center"
+                                android:padding="12dp"
+                                android:paddingTop="4dp"
+                                android:paddingBottom="12dp"
+                                android:textSize="14sp"
+                                android:textColor="#444444"
+                                android:maxLines="3"
+                                android:ellipsize="end" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+                </LinearLayout>
+
+                <!-- Bottom constraint for gridContainer - исправленный spacer -->
+                <View
+                    android:id="@+id/bottomSpacer"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+    <!-- Нижний навбар -->
+    <LinearLayout
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:elevation="8dp"
+        android:padding="12dp"
+        android:background="#FFFFFF"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <!-- Кнопка "Главная" -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/buttonHome"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:drawableTop="@drawable/ic_home"
+            android:text="На главную"
+            android:textSize="12sp"
+            android:padding="8dp"
+            android:gravity="center"
+            android:background="?attr/selectableItemBackground" />
+
+        <!-- Кнопка "Персонажи" -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/buttonChars"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:drawableTop="@drawable/ic_characters"
+            android:text="Персонажи"
+            android:textSize="12sp"
+            android:padding="8dp"
+            android:gravity="center"
+            android:background="?attr/selectableItemBackground" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
