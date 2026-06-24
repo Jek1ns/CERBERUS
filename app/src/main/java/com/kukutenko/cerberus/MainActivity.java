@@ -23,8 +23,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
-    private static final String PREF_NAME = "AuthPrefs";
-    private static final String KEY_IS_LOGGED_IN = "isLoggedIn";
+    public static final String PREF_NAME = "AuthPrefs";
+    public static final String KEY_IS_LOGGED_IN = "isLoggedIn";
     private GestureLibrary gLib;
     private ImageView gestureResultImage;
     private final Handler handler = new Handler(Looper.getMainLooper());

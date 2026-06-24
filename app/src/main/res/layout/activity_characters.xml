@@ -617,5 +617,17 @@
             android:padding="8dp"
             android:gravity="center"
             android:background="?attr/selectableItemBackground" />
+        <!-- Кнопка "Выйти" -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/buttonLogout"
+            android:layout_width="0dp"
+            android:layout_height="78dp"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:drawableTop="@drawable/ic_logout"
+            android:gravity="center"
+            android:padding="8dp"
+            android:text="Выйти"
+            android:textSize="12sp" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
