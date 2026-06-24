@@ -87,7 +87,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="200dp"
                                 android:scaleType="centerCrop"
-                                android:src="@drawable/Perlica"
+                                android:src="@drawable/perlica"
                                 android:background="#E0E0E0" />
 
                             <TextView
@@ -148,7 +148,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="200dp"
                                 android:scaleType="centerCrop"
-                                android:src="@drawable/Chen"
+                                android:src="@drawable/chen"
                                 android:background="#E0E0E0" />
 
                             <TextView
@@ -209,7 +209,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="200dp"
                                 android:scaleType="centerCrop"
-                                android:src="@drawable/Panihida"
+                                android:src="@drawable/panihida"
                                 android:background="#E0E0E0" />
 
                             <TextView
@@ -270,7 +270,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="200dp"
                                 android:scaleType="centerCrop"
-                                android:src="@drawable/Ardelia"
+                                android:src="@drawable/ardelia"
                                 android:background="#E0E0E0" />
 
                             <TextView
@@ -344,7 +344,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="200dp"
                                 android:scaleType="centerCrop"
-                                android:src="@drawable/Fluorite"
+                                android:src="@drawable/fluorite"
                                 android:background="#E0E0E0" />
 
                             <TextView
@@ -405,7 +405,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="200dp"
                                 android:scaleType="centerCrop"
-                                android:src="@drawable/Pogran"
+                                android:src="@drawable/pogran"
                                 android:background="#E0E0E0" />
 
                             <TextView
@@ -466,7 +466,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="200dp"
                                 android:scaleType="centerCrop"
-                                android:src="@drawable/DaPan"
+                                android:src="@drawable/dapan"
                                 android:background="#E0E0E0" />
 
                             <TextView
@@ -527,7 +527,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="200dp"
                                 android:scaleType="centerCrop"
-                                android:src="@drawable/Sneja"
+                                android:src="@drawable/sneja"
                                 android:background="#E0E0E0" />
 
                             <TextView
